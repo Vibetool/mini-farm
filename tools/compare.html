@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>初始农场 vs 原图</title>
+<style>
+  body { margin:0; background:#151b14; color:#eee; font:13px/1.4 system-ui, sans-serif; }
+  .wrap { display:flex; flex-direction:column; gap:2px; padding:6px; }
+  .lbl { color:#f4c95d; font-weight:700; }
+  canvas, img { image-rendering: pixelated; display:block; width:480px; height:272px; }
+  #err { color:#ff8a8a; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lbl">游戏 · 初始农场（无作物、无牲畜、饲料槽已移入牛圈、羊圈补成正方形）</div>
+  <canvas id="mine" width="480" height="272"></canvas>
+  <div class="lbl">Kenney 原图</div>
+  <img id="promo" src="promo_native.png">
+  <div id="err"></div>
+</div>
+<script type="module">
+try {
+  const { loadAssets } = await import('../src/assets.js');
+  const { createGame } = await import('../src/game.js');
+  const { drawScene, repaintGround } = await import('../src/render.js');
+  await loadAssets();
+  repaintGround();
+  const ctx = document.getElementById('mine').getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#84c669';
+  ctx.fillRect(0, 0, 480, 272);
+  drawScene(ctx, createGame(), 0, false);
+} catch (e) {
+  document.getElementById('err').textContent = e.stack || e.message;
+}
+</script>
+</body>
+</html>

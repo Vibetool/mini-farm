@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>迷你农场 Mini Farm</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="panel" id="clock"><span id="day">第 1 天</span><span id="time">06:00</span></div>
+    <div class="panel" id="purse"><span class="coin"></span><span id="coins">0</span></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="hotbar"></div>
+
+  <div id="hint">移动 <b>WASD / ↑↓←→</b> · 使用 <b>空格</b> · 切换道具 <b>1–9 / 滚轮</b> · 商店 <b>E</b>（谷仓门口）· 帮助 <b>H</b></div>
+
+  <div id="touch" class="hidden">
+    <div id="joy"><div id="knob"></div></div>
+    <div id="tbtns">
+      <button id="btnHelp" type="button">?</button>
+      <button id="btnShop" type="button">商店</button>
+      <button id="btnUse" type="button">使用</button>
+    </div>
+  </div>
+
+  <div id="shop" class="modal hidden">
+    <div class="modal-box">
+      <h2>谷仓小铺</h2>
+      <div class="tabs">
+        <button data-tab="seeds" class="on">种子</button>
+        <button data-tab="animals">牲畜</button>
+        <button data-tab="supply">补给</button>
+        <button data-tab="sell">出售</button>
+      </div>
+      <div id="shop-list"></div>
+      <button class="close">关闭 (Esc)</button>
+    </div>
+  </div>
+
+  <div id="help" class="modal hidden">
+    <div class="modal-box">
+      <h2>怎么玩</h2>
+      <ul>
+        <li><b>造田</b>：拿<b>锄刀</b>对着草地按空格。田地只有横竖两种走向；孤立的一块是圆形，挨在一起就连成一条，两端是圆头。再按一次可以把空田铲掉。</li>
+        <li><b>种植</b>：选一种种子，对着空田按空格。种下去就是第一阶段，<b>每 15 秒</b>长一个阶段，共三阶段。</li>
+        <li><b>收割</b>：拿着<b>镰刀</b>直接走过成熟的蔬菜就会自动收割。</li>
+        <li><b>养牲畜</b>：去谷仓门口按 <b>E</b> 买牛、羊、鸡。牛进牛圈，羊进羊圈，鸡在院子里。</li>
+        <li><b>喂食</b>：每只牲畜<b>每天要吃一次饲料</b>。一个装满的饲料槽能被吃 <b>5 次</b>。选中饲料（或小麦）走到槽边按空格即可装满。</li>
+        <li>吃饱的牲畜会产出牛奶 / 羊毛 / 鸡蛋，走过去就能捡起来，回商店卖掉。</li>
+      </ul>
+      <button class="close">知道了 (Esc)</button>
+    </div>
+  </div>
+
+  <div id="loading">载入素材…</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

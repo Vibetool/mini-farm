@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mini-farm",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/Users/xuanjiang/Downloads/project/mini farm/tools/serve.py", "8123"],
+      "port": 8123
+    }
+  ]
+}
